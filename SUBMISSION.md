@@ -46,7 +46,7 @@ The board's code tells the phone where the board is. But the board knows nothing
 - **Eight connections at once**, because a single one slows down sharply when the radio drops packets.
 - **Real checks.** SHA-256 on every piece of a direct transfer, a CRC-32 on camera files, AES-256-GCM on locked ones.
 
-It is plain HTML, CSS and JavaScript on a static host. There is no server that could go down, leak or send a bill.
+It is plain HTML, CSS and JavaScript on a static host. No server ever handles your files, so there is nothing in the middle that could leak them.
 
 **AI use:** the code, tests and documentation were written with Claude (Claude Code), an AI assistant. In the demo video, the live-action shots are AI-generated (Veo), and the voice, music and sound effects are by ElevenLabs.
 

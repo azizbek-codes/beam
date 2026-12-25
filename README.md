@@ -339,6 +339,6 @@ no server and no internet.
 - [PptxViewJS](https://www.npmjs.com/package/pptxviewjs) (MIT) draws slides, with [JSZip](https://github.com/Stuk/jszip) (MIT) and [Chart.js](https://github.com/chartjs/Chart.js) (MIT)
 - [zxing-wasm](https://github.com/Sec-ant/zxing-wasm) (MIT) and [zxing-cpp](https://github.com/zxing-cpp/zxing-cpp) (Apache 2.0) read them
 - [jsQR](https://github.com/cozmo/jsQR) (Apache 2.0) reads them where WebAssembly cannot load
-- [Onest](https://github.com/googlefonts/onest) (SIL OFL 1.1) is the typeface
+- [Onest](https://github.com/simpals/onest) (SIL OFL 1.1) is the typeface
 
 The code, tests and this README were written with Claude.
