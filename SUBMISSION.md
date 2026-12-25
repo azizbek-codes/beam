@@ -89,7 +89,7 @@ And then we tried to break it:
 - **40,000 nonsense messages and requests:** nothing was given out, nothing was damaged, Beam kept running.
 - **300 locked files with something changed inside:** every single one was refused.
 - **Five pairs sending at the same time:** nothing got mixed up.
-- **1,000 files in one go, and a folder of 302 files:** all there, with the right names and structure.
+- **A folder of 302 files in one go:** all there, with the right names and structure.
 - **A connection cut in the middle:** 100 MB was still there, and the transfer carried on from that point.
 
 ## What I learned
