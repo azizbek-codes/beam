@@ -342,4 +342,3 @@ no server and no internet.
 - [Onest](https://github.com/googlefonts/onest) (SIL OFL 1.1) is the typeface
 
 The code, tests and this README were written with Claude.
-`[Say here what you decided, tested and changed yourself.]`
