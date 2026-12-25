@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Beam: send files without internet</title>
+<meta name="description" content="Send files from one device to another without internet: through the camera, over a phone’s own hotspot, or in a locked file someone carries. No account, no upload.">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0b2a" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<meta property="og:title" content="Beam: send files without internet">
+<meta property="og:description" content="Press Send on one device and Receive on the other. No internet, no account, no upload.">
+<meta property="og:image" content="https://azizbek-codes.github.io/beam/icons/share.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="home">
+<header class="top">
+  <a class="brand" href="./" id="brand"><svg aria-hidden="true" viewBox="0 0 100 100"><defs><linearGradient id="brand-sky" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#5a35ff"/><stop offset="1" stop-color="#1a12a8"/></linearGradient></defs><rect width="100" height="100" fill="url(#brand-sky)"/><g transform="translate(50 50) scale(1) translate(-50.500 -52)"><g class="kite"><path fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round" d="M31.300 71.600C31 84 20 77 17.500 84C16 88 18 91 21 92"/><g transform="translate(57 41) rotate(40)"><path fill="#ffc81f" d="M0-34 27-6H0z"/><path fill="#ffffff" d="M0-34-27-6H0z"/><path fill="#ff7a2f" d="M0-6h27L0 40z"/><path fill="#ffe28a" d="M0-6h-27L0 40z"/></g></g></g></svg>Beam</a>
+  <select id="lang" aria-label="Language"></select>
+  <button class="link" id="back" hidden>Back</button>
+  <button class="link" id="howLink">Help</button>
+</header>
+
+<noscript><p class="wrap">Beam needs JavaScript turned on.</p></noscript>
+
+<main>
+<!-- start -->
+<section id="v-home">
+  <div class="intro">
+    <h1>Send files without internet</h1>
+    <p>Press Send on one device and Receive on the other.</p>
+  </div>
+  <div class="doors">
+    <button class="door send" id="pick"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 36 36 12M16 12h20v20"/></svg><span><b>Send</b>Choose files</span></button>
+    <button class="door recv" id="recv"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M36 12 12 36M32 36H12V16"/></svg><span><b>Receive</b>Open the camera</span></button>
+  </div>
+  <p class="hint">Or drop files anywhere on this page.</p>
+  <p class="class"><button class="link" id="sendText">Send a text</button><button class="link" id="toBoard">Show on a board</button><button class="link" id="beBoard">Board mode</button></p>
+  <div class="strip">
+    <p id="offline" role="status">Saving Beam on this device…</p>
+    <button class="btn small quiet" id="bagLink" hidden></button>
+    <button class="btn small quiet" id="install" hidden>Install the app</button>
+    <button class="link" id="keepLink" hidden>Add to home screen</button>
+  </div>
+  <input type="file" id="files" multiple hidden>
+  <input type="file" id="folder" webkitdirectory multiple hidden>
+  <input type="file" id="sealedFile" hidden>
+  <input type="file" id="showFile" accept=".pdf,.jpg,.jpeg,.png,.pptx,.ppsx,application/pdf,image/jpeg,image/png,application/vnd.openxmlformats-officedocument.presentationml.presentation" multiple hidden>
+</section>
+
+<!-- send: what and how -->
+<section id="v-files" hidden>
+  <h1 tabindex="-1" id="fileTotal"></h1>
+  <div>
+    <ul class="files" id="fileList"></ul>
+    <p class="row"><button class="link" id="addMore">Add files</button><button class="link" id="pickFolder">Add a folder</button><button class="link" id="addText">Add a text</button></p>
+  </div>
+  <fieldset class="ways">
+    <legend>How will they get it?</legend>
+    <div class="way">
+      <label id="wayScreen"><input type="radio" name="way" value="screen" checked><span><i id="screenNote"></i><b>Camera</b>They point a camera at this screen. No network at all.</span></label>
+      <div class="tip"><div id="who" role="radiogroup" aria-labelledby="whoTitle"><p id="whoTitle">Who can open it?</p>
+        <label class="check"><input type="radio" name="who" id="whoAll" checked><span>Anyone who can see this screen</span></label>
+        <label class="check"><input type="radio" name="who" id="whoKey"><span>Only people with the key</span></label></div></div>
+    </div>
+    <div class="way">
+      <label id="wayDirect"><input type="radio" name="way" value="direct"><span><i id="directNote"></i><b>Hotspot or Wi-Fi</b>Straight to their device. For videos and big files.</span></label>
+      <div class="tip"><ol><li>Turn on the hotspot on one phone. It works without internet.</li><li>Join it from the other device.</li></ol><p>If both are already on the same Wi-Fi, skip this.</p></div>
+    </div>
+    <div class="way">
+      <label id="waySeal"><input type="radio" name="way" value="seal"><span><i id="sealNote"></i><b>Someone carries it</b>For a person far away. You give them the file and a key.</span></label>
+      <div class="tip"><p>Beam locks your files into one file, and someone going their way carries it. You send the key by SMS or tell it by phone. The key only opens the file: a key alone brings nothing.</p>
+        <label class="field">Who is it for? Carriers see this.<input type="text" id="sealFor" maxlength="60" autocomplete="off" placeholder="Name and place"></label></div>
+    </div>
+    <div class="way" id="wayBoardBox" hidden>
+      <label id="wayBoard"><input type="radio" name="way" value="board"><span><i>One scan</i><b>On a board</b>It opens on a big screen, and this phone turns the pages.</span></label>
+      <div class="tip"><p>On the board, open Beam and press Board mode. Both must be on the same Wi-Fi or hotspot.</p></div>
+    </div>
+  </fieldset>
+  <button class="btn big" id="go">Show the code</button>
+  <p id="goError" class="note bad" role="alert" hidden></p>
+</section>
+
+<!-- send: words instead of a file -->
+<section id="v-text" hidden>
+  <h1 tabindex="-1">Your text</h1>
+  <textarea id="text" rows="8" aria-label="Your text" placeholder="A message, an address, a piece of code"></textarea>
+  <p class="row"><button class="btn big" id="textDone">Next</button><button class="link" id="textPaste">Paste what I copied</button></p>
+  <p id="textNote" class="note" role="alert" hidden></p>
+</section>
+
+<!-- send: directly -->
+<section id="v-direct" hidden>
+  <h1 tabindex="-1" id="directTitle">Connect the other device</h1>
+  <div id="pairing" class="pairing">
+    <div class="step">
+      <h2>1. On the other device, press Receive and scan this</h2>
+      <div class="qrbox"><canvas id="offerQr" role="img" aria-label="Connection code"></canvas></div>
+    </div>
+    <div class="step">
+      <h2>2. Scan the reply it shows</h2>
+      <div class="view" id="replyView"><video id="replyVid" playsinline muted></video><button class="flip" id="replyOther" hidden>Switch camera</button></div>
+      <p id="replyHint"></p>
+    </div>
+    <details id="byText">
+      <summary>No camera? Swap the codes as text</summary>
+      <p><button class="btn quiet" id="copyOffer">Copy my code</button></p>
+      <form id="replyForm" class="paste"><label for="replyText">Their reply code</label><div><input id="replyText" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn">Connect</button></div></form>
+    </details>
+  </div>
+  <div id="verify" class="stack" hidden>
+    <h2>Do both screens show the same letters?</h2>
+    <p class="code" id="verifyCode"></p>
+    <p>If they differ, someone changed the codes on the way.</p>
+    <p class="row"><button class="btn" id="verifyYes">Yes, send</button><button class="link" id="verifyNo">No, stop</button></p>
+  </div>
+  <p id="pairNote" class="note" role="alert" hidden></p>
+  <div id="peers"></div>
+  <p class="row" id="directActions" hidden><button class="btn quiet" id="another">Add another device</button><button class="link" id="sendOther">Send something else</button></p>
+</section>
+
+<!-- send: through the camera -->
+<section id="v-screen" hidden>
+  <h1 tabindex="-1">On the other device, press Receive and point it here</h1>
+  <div id="stage"><div class="qrbox"><canvas id="qr" role="img" aria-label="Moving code that carries the file"></canvas></div></div>
+  <p id="screenWho"></p>
+  <div class="under"><p id="screenStat" class="soft"></p><button class="btn quiet" id="full">Full screen</button></div>
+  <fieldset class="speeds">
+    <legend>Speed</legend>
+    <div>
+      <label><input type="radio" name="speed" value="steady"><span>Steady</span></label>
+      <label><input type="radio" name="speed" value="normal" checked><span>Normal</span></label>
+      <label><input type="radio" name="speed" value="fast"><span>Fast</span></label>
+      <label><input type="radio" name="speed" value="fastest"><span>Fastest</span></label>
+    </div>
+    <p class="soft">If their percentage stands still, go one slower. The file then starts again.</p>
+  </fieldset>
+  <button class="link" id="screenToggle">Stop</button>
+</section>
+
+<!-- send: locked, for someone to carry or to show in a crowd -->
+<section id="v-seal" hidden>
+  <h1 tabindex="-1" id="sealTitle">Locking the files</h1>
+  <div id="sealBar"></div>
+  <div id="sealed" class="stack" hidden>
+    <div class="stack" id="sealCarry">
+      <h2>1. The locked file</h2>
+      <p>Someone going there carries it, on a phone or a USB stick. No internet is needed on the way.</p>
+      <button class="btn big" id="saveSealed">Save the locked file</button>
+      <p class="soft" id="sealInfo"></p>
+      <button class="link" id="handOver">Give it to a carrier next to you</button>
+    </div>
+    <div class="stack">
+      <h2 id="keyTitle">2. The key</h2>
+      <p id="keyText"></p>
+      <p class="code" id="sealCode"></p>
+      <p class="row"><a class="link" id="smsCode" hidden>Send the key by SMS</a><button class="link" id="copyCode">Copy the key</button></p>
+    </div>
+    <button class="btn big" id="sealShow">Show the code</button>
+  </div>
+</section>
+
+<!-- locked files being carried for other people -->
+<section id="v-bag" hidden>
+  <h1 tabindex="-1" id="bagTitle">Locked files here</h1>
+  <p>The key opens them: press Receive, then Type a code. If one is for someone else, pass it on to them or to someone going further.</p>
+  <ul class="files" id="bagList"></ul>
+  <button class="btn big" id="bagPass">Pass them on</button>
+</section>
+
+<!-- a locked file arrives -->
+<section id="v-open" hidden>
+  <h1 tabindex="-1" id="openTitle">Open a locked file</h1>
+  <div id="openPick" class="stack">
+    <p>The sender gives you two things: a file that ends in .beam, and its key.</p>
+    <h2>1. The file</h2>
+    <p id="openName" hidden></p>
+    <button class="btn" id="pickSealed">Choose the locked file</button>
+  </div>
+  <form id="openForm" class="paste"><label for="openCode">2. The key</label><div><input id="openCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX"><button class="btn" id="openGo">Open</button></div></form>
+  <div id="openBar"></div>
+  <p id="openNote" class="note bad" role="alert" hidden></p>
+  <div id="opened"></div>
+</section>
+
+<!-- receive -->
+<section id="v-recv" hidden>
+  <h1 tabindex="-1" id="recvTitle">Point at the sender’s screen</h1>
+  <div id="recvJoin" hidden>
+    <p>Allow the camera to connect. That is how the browser lets two devices find each other.</p>
+    <button class="btn big" id="joinBtn">Connect</button>
+  </div>
+  <div id="recvScan">
+    <div class="view"><video id="recvVid" playsinline muted></video><button class="flip" id="recvOther" hidden>Switch camera</button></div>
+    <form id="offerForm" class="paste" hidden><label for="offerInput">Code from the sender</label><div><input id="offerInput" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn">Receive</button></div></form>
+    <p class="row" id="recvMore"><button class="link" id="recvPaste">Type a code</button><button class="link" id="recvCam" hidden>Use the camera</button><button class="link" id="openSealed">Open a locked file</button><button class="link" id="collectLink">Collect from several people</button></p>
+  </div>
+  <div id="recvReply" hidden>
+    <div class="qrbox"><canvas id="replyQr" role="img" aria-label="Reply code"></canvas></div>
+    <p role="status">Hold it up to the sending device’s camera.</p>
+    <p class="row"><button class="link" id="rescan">Scan again</button><button class="link" id="copyReply">Copy the code instead</button></p>
+  </div>
+  <p id="recvNote" class="note" role="alert" hidden></p>
+  <div id="incoming"></div>
+</section>
+
+<!-- a phone shows a file on a board -->
+<section id="v-show" hidden>
+  <h1 tabindex="-1" id="showTitle">Show on a board</h1>
+  <div id="showPick" class="stack" hidden>
+    <p id="showPickText"></p>
+    <button class="btn big" id="showPickFile">Choose a file</button>
+    <p class="soft">PDF, JPG, PNG or PowerPoint (.pptx)</p>
+  </div>
+  <div id="showScan" class="stack" hidden>
+    <p id="showWhat"></p>
+    <div class="view"><video id="showVid" playsinline muted></video><button class="flip" id="showCam" hidden>Switch camera</button></div>
+    <button class="link" id="showOther">Choose another file</button>
+  </div>
+  <p id="showLinking" class="wait" role="status" hidden>The page appears on the board in a moment.</p>
+  <div id="showRemote" hidden>
+    <div class="page"><img id="showPage" alt="The page on the board"><b id="showVeil" hidden>Hidden on the board</b></div>
+    <p id="showStatus" class="soft" role="status"></p>
+    <div class="turn"><button class="btn quiet" id="showPrev">Previous</button><label><input type="number" id="showPageNo" min="1" inputmode="numeric" aria-label="Page"> <span id="showCount"></span></label><button class="btn" id="showNext">Next</button></div>
+    <div class="tools"><span class="zoom"><button class="btn quiet" id="zoomOut" aria-label="Zoom out">−</button><output id="zoomNow">100%</output><button class="btn quiet" id="zoomIn" aria-label="Zoom in">+</button></span><button class="btn quiet" id="showHide">Hide page</button></div>
+    <p class="row ends"><button class="link" id="showNew">Another file</button><button class="btn quiet" id="showEnd">End</button></p>
+  </div>
+  <p id="showNote" class="note" role="alert" hidden></p>
+  <button class="btn" id="showAgain" hidden>Scan the board’s code</button>
+</section>
+
+<!-- several people send files to this device -->
+<section id="v-collect" hidden>
+  <h1 tabindex="-1">Collect files</h1>
+  <div id="collectStage">
+    <div class="qrbox"><canvas id="collectQr" role="img" aria-label="Code for handing in files" hidden></canvas></div>
+    <div><h2>Scan this to hand in your files</h2><p id="collectSay"></p><p id="collectStageCount"></p></div>
+  </div>
+  <div class="stack" id="collectSide">
+    <p class="row"><button class="btn quiet" id="collectFull">Full screen</button><button class="link" id="collectClose">Stop taking files</button></p>
+    <label class="field">Limit for one person<select id="collectMax"><option value="20971520">20 MB</option><option value="104857600" selected>100 MB</option><option value="1073741824">1 GB</option><option value="0">No limit</option></select></label>
+    <label class="check"><input type="checkbox" id="collectAuto"><span>Accept without asking, except programs</span></label>
+    <h2 id="collectCount" role="status"></h2>
+    <button class="btn big" id="collectSave" hidden>Save everything as one .zip</button>
+    <div id="collectList"></div>
+  </div>
+</section>
+
+<!-- one of them -->
+<section id="v-hand" hidden>
+  <h1 tabindex="-1" id="handTitle">Connecting</h1>
+  <div id="handForm" class="stack">
+    <label class="field">Your name<input type="text" id="handName" maxlength="24" autocomplete="name"></label>
+    <ul class="files" id="handList"></ul>
+    <button class="btn" id="handPick">Choose files</button>
+    <p id="handLimit" class="soft"></p>
+    <button class="btn big" id="handGo" disabled>Send</button>
+    <input type="file" id="handFile" multiple hidden>
+  </div>
+  <article id="handCard" class="card" hidden></article>
+  <p id="handNote" class="note" role="alert" hidden></p>
+  <button class="btn quiet" id="handAgain" hidden>Scan the code again</button>
+</section>
+
+<!-- this screen becomes a board -->
+<section id="v-board" hidden>
+  <h1 tabindex="-1">Board mode</h1>
+  <p>This screen becomes a board: a phone shows a PDF, a photo or slides here after one scan. This screen needs no camera, and nobody has to touch it during the lesson.</p>
+  <fieldset>
+    <legend>Whose phone can show something?</legend>
+    <div class="stack">
+      <label class="check"><input type="radio" name="boardWho" id="boardAny"><span>The first phone that scans the code</span></label>
+      <p class="note">Anyone in the room can scan it first and show a file here without asking. Then press Stop on this screen.</p>
+      <label class="check"><input type="radio" name="boardWho" id="boardMine"><span>Only phones I have added</span></label>
+      <div id="boardPhones" class="stack" hidden>
+        <ul class="files" id="boardKnown"></ul>
+        <button class="btn quiet" id="boardAdd">Add a phone</button>
+        <p class="soft">Do this once, before the lesson. The phone is remembered for a year.</p>
+      </div>
+    </div>
+  </fieldset>
+  <button class="btn big" id="boardGo">Start</button>
+  <p class="soft">This screen and the phone must be on the same Wi-Fi, or this screen joins the phone’s hotspot. Internet is not needed. Bookmark this page to come straight here next time.</p>
+</section>
+
+<!-- help -->
+<section id="v-help" hidden>
+  <h1 tabindex="-1">Help</h1>
+  <div class="help">
+    <h2>First time</h2>
+    <div>
+      <ol>
+        <li>Open Beam on both devices.</li>
+        <li>On one, press Send and choose the files. Beam picks the best way for their size.</li>
+        <li>On the other, press Receive and point the camera at the first screen.</li>
+      </ol>
+    </div>
+    <h2>Open Beam with no internet</h2>
+    <div>
+      <p>Open this page once while you have internet. It stays on the device and opens with none after that.</p>
+      <div id="keepHow"></div>
+      <figure><div class="qrbox"><canvas id="pageQr" role="img" aria-label="QR code with the address of this page"></canvas></div><figcaption>Scan to open Beam on another device</figcaption></figure>
+    </div>
+    <h2>Camera</h2>
+    <div>
+      <p>For documents and photos up to 5 MB. One screen can serve a whole room at once, and a phone that joins late still gets the file. Turn the brightness up and fit the whole code in the picture.</p>
+    </div>
+    <h2>On a board</h2>
+    <div>
+      <p>The board needs no camera. A PDF, a photo or slides go from the phone to it over their own Wi-Fi link, without internet.</p>
+      <ol>
+        <li>Once, with internet: open Beam on the board and bookmark it.</li>
+        <li>Before the lesson, connect the board to the phone’s hotspot, or both to the same Wi-Fi.</li>
+        <li>On the board, press Board mode, then Start.</li>
+        <li>On the phone, press Show on a board, choose the file and scan the board’s code.</li>
+      </ol>
+      <p>The phone draws each page and sends only the picture, so the file and its name never reach the board. For slides that must look exactly right, save them as PDF.</p>
+    </div>
+    <h2>From several people</h2>
+    <div>
+      <p>To take in homework or photos from a group: press Receive, then Collect from several people. Everyone scans the same screen, chooses files and presses Send. Nobody sees what the others handed in.</p>
+    </div>
+    <h2>Hotspot or Wi-Fi</h2>
+    <div>
+      <p>For videos and big files. A hotspot is a radio link that the phone makes itself. It uses no internet and no mobile data.</p>
+      <ol>
+        <li>On one phone, turn mobile data off and the hotspot on.</li>
+        <li>Join it from the other device. If it warns that there is no internet, stay connected.</li>
+        <li>Each device scans the other’s code.</li>
+      </ol>
+      <p>To go faster, set the hotspot to 5 GHz in the phone’s settings and keep the devices close. An iPhone usually needs a mobile signal for a hotspot, so let an Android phone make it.</p>
+      <p>Beam sets no size limit, but very big files take time and space: at 10 MB a second, 10 GB is 17 minutes. The receiver needs twice the file’s size free, once while it arrives and once when it is saved. A locked file needs three times, because it is opened as well.</p>
+      <p>Two computers can also use one Ethernet or Thunderbolt cable, with Chrome or Edge on both. School and office Wi-Fi often blocks devices from each other; a hotspot does not.</p>
+    </div>
+    <h2>Someone far away</h2>
+    <div>
+      <p>A phone’s own radio reaches tens of metres, so without internet something has to carry the file. Beam works like the post:</p>
+      <ol>
+        <li>Lock the files and tell the receiver the key.</li>
+        <li>Give the locked file to someone going that way. They press Keep it.</li>
+        <li>They can pass it to the next person, as many times as needed.</li>
+        <li>The receiver gets it, presses Open and types the key.</li>
+      </ol>
+      <p>Carriers cannot open the file or change it unnoticed.</p>
+    </div>
+    <h2>What stays on this device</h2>
+    <div>
+      <ul>
+        <li>Received and opened files, and locked copies you made: a day. They go when Beam is opened after that.</li>
+        <li>Locked files you chose to keep: until you remove them. They are on the start page.</li>
+        <li>Files you saved: as long as you like, in your downloads.</li>
+      </ul>
+      <p>On a shared computer, remove the copies when you are done.</p>
+      <p id="stored" hidden><span id="storedText"></span> <button class="link" id="clearStored">Remove them now</button></p>
+    </div>
+    <h2>Safety</h2>
+    <div>
+      <p>There is no account and no email, because there is no server that keeps anything. Files never leave the two devices, and the link between them is encrypted. Both screens show the same eight letters when nobody is in between.</p>
+      <p>With the camera, anyone who can see the screen can take the file, unless you choose Only people with the key.</p>
+      <p>Beam checks that a file did not change on the way. It does not check for viruses. Open programs only from someone you know, and remember that a .zip can hold one too.</p>
+      <p>Nothing is compressed or converted: a 4K video arrives as the same 4K video, and Beam checks that every byte matches.</p>
+      <p>Beam is open source: <a href="https://github.com/azizbek-codes/beam">read the code</a>.</p>
+    </div>
+  </div>
+</section>
+</main>
+<div id="board" data-state="code" hidden>
+  <div id="boardCode">
+    <div class="qrbox"><canvas id="boardQr" role="img" aria-label="Code for the teacher’s phone"></canvas></div>
+    <div class="words"><h2 id="boardLead"></h2><p id="boardMore"></p><p id="boardStatus" role="status"></p></div>
+  </div>
+  <div id="boardSay" role="status" hidden><p></p><div id="boardAsk" class="row" hidden><button class="btn big" id="boardYes">Add</button><button class="btn big quiet" id="boardNo">No</button></div></div>
+  <canvas id="boardPage" role="img" aria-label="The page the teacher is showing" hidden></canvas>
+  <div class="edge"><button id="boardFull" hidden>Full screen</button><button id="boardLeave">Close the board</button><button id="boardStop" hidden>Stop</button></div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script defer src="vendor/qrcode.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

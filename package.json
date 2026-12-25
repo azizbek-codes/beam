@@ -1,0 +1,10 @@
+{
+  "name": "beam",
+  "version": "2.3.0",
+  "description": "Send any file to a nearby device from the browser, with no internet, account or upload.",
+  "private": true,
+  "scripts": {
+    "test": "node test/fountain.test.mjs && node test/pipeline.test.mjs && node --no-warnings test/direct.test.mjs && node --no-warnings test/seal.test.mjs && node --no-warnings test/security.test.mjs && node --no-warnings test/words.test.mjs && node --no-warnings test/knock.test.mjs",
+    "test:browser": "node test/e2e.mjs"
+  }
+}
