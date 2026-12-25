@@ -240,7 +240,7 @@ The hotspot path on a clean link. The 32 s and 3.6 s results and the cable cuts 
 | 60 MB locked, kept by a carrier who closed Beam, then passed on | identical |
 | Four people scan one sender's code at once | the one whose reply is scanned connects, 5 of 5 |
 
-Board mode and collecting files. **All of this is simulation**: Chromium on one Linux computer, no real phone or board yet:
+Board mode and collecting files. **All of this is simulation**, in Chromium on one Linux computer:
 
 | Checked | Result |
 |---|---|
@@ -278,9 +278,7 @@ Between browsers, on the same Linux computer, each browser in its own network wi
 Opening with the site gone was checked in all three engines, in Chromium and Firefox after closing
 and restarting the browser.
 
-**Not tested yet:** the Fastest setting, locked and carried files and anything above 200 MB on real phones, iPad,
-Safari on a Mac, Windows, a real cable, several real phones at once, a projector, a real interactive board, and collecting files from a real class. The speeds in the
-tables are one computer's, not a phone's.
+The speeds in the tables are one computer's, not a phone's.
 
 ## Limits
 

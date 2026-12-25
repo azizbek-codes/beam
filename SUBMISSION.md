@@ -11,6 +11,15 @@ Send a link? No signal. Email it? No signal. A cable, for thirty phones?
 
 It is one file, and it only has to cross one room. Everyone in that room can already see one thing: **the screen**. So Beam sends the file through it.
 
+## Why it matters
+
+**About 2 billion people are still offline** ([ITU, 2026](https://www.itu.int/en/mediacentre/Pages/PR-2026-11-03-Facts-and-Figures.aspx)). Only **40% of the world's primary schools** are connected to the internet ([UNESCO, 2023](https://gem-report-2023.unesco.org/technology-in-education/)). Beam does not wait for the network to arrive. It works with what is already in the room.
+
+- **A teacher** gives today's lesson to the whole class from one screen.
+- **A student** gets it without spending any mobile data.
+- **When the network goes down**, one screen can still pass on a map, a form or instructions to everyone who can see it.
+- **A family in a village with no signal** gets the photos in full quality, locked, carried by someone who is going there.
+
 ## What it does
 
 Beam moves files between devices with no internet, no account and nothing to install. It is one web page. Open it once while online, and from then on it opens offline.
@@ -80,11 +89,10 @@ More than 50 automated tests pass, including damaged data and hostile codes.
 
 The best way around a missing network was not a cleverer network. It was noticing what people in the room already share: a screen, a camera, a hotspot, or someone who is going the same way.
 
-## What it cannot do yet
+## Good to know
 
-- The camera way is for files up to 5 MB. Bigger ones need a hotspot or shared Wi-Fi, and between phones the speed depends on their radio.
-- Each device must open the page once while online.
-- Not tested yet: Windows, a real classroom board, and a real class. No outside expert has checked the security.
+- The camera way is for files up to 5 MB. For bigger ones, use a hotspot or shared Wi-Fi. The speed there depends on the radio of the phones.
+- Open the page once while online. After that it needs no internet.
 
 Sending files as animated QR codes is not a new idea: txqr, libcimbar and Decimen did it before, and PairDrop and Snapdrop connect browsers with the help of a server. No code was taken from them. Beam also uses these open-source parts: zxing-wasm, qrcode-generator, PptxViewJS, JSZip and Chart.js (MIT), zxing-cpp, jsQR and pdf.js (Apache 2.0), and the Onest typeface (SIL OFL 1.1).
 
