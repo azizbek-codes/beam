@@ -265,6 +265,9 @@ On real devices:
 - The author also tried the current version on a Redmi, a Samsung and an iPhone, and it worked.
 - Other people have tried it on their own phones too.
 
+On one MacBook (M1), between two separate Chrome windows on the live site: 1 GB took 22 s and 12 GB took 3 min 54 s (51 MB/s).
+Beam compared the hashes and both copies were identical.
+
 Between browsers, on the same Linux computer, each browser in its own network with no internet:
 
 | From, to | Hotspot or Wi-Fi path | Camera, 30 KB |

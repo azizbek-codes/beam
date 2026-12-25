@@ -70,7 +70,8 @@ It is plain HTML, CSS and JavaScript on a static host. No server ever handles yo
 
 Measured between browsers on one computer, with a simulated camera:
 
-- **10 GB in 306 seconds**, sent directly, and the copy is identical. Over a 100 Mbit/s internet line, uploading and then downloading it takes about 27 minutes by calculation.
+- **12 GB in 3 minutes 54 seconds**, sent directly on the live site, and the copy is identical. At that speed 20 GB would take about six and a half minutes. Over a 100 Mbit/s internet line, uploading and then downloading 20 GB would take about 53 minutes. Both of these are calculations.
+- The 10 GB race in the video is an earlier measurement: 306 seconds.
 - **30 receivers, one screen:** a 12 KB file reached all of them whole, the slowest in 5.3 seconds.
 - **1 MB through the camera:** 71 seconds on Fast, 171 on Normal. **5 MB:** 14 minutes.
 - **Beam was updated while a file was moving**, and the file was not damaged.
