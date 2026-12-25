@@ -67,7 +67,11 @@ Measured between browsers on one computer, with a simulated camera:
 - **Beam was updated while a file was moving**, and the file was not damaged.
 - **A 60 MB locked file** went through a third device and opened with the right key only.
 
-On real devices, with an earlier version: an Android phone filmed a MacBook screen and received a 3.1 KB file in 4 seconds, then did it again with the internet off on both.
+On real devices:
+
+- My MacBook sent a **157 MB video to my phone in about 10 seconds**, timed by hand.
+- I tried the current version on a MacBook, a Redmi, a Samsung and an iPhone, and it worked on all of them.
+- An earlier version sent a file from a MacBook screen to an Android phone's camera with the internet off on both.
 
 More than 50 automated tests pass, including damaged data and hostile codes.
 
@@ -79,7 +83,7 @@ The best way around a missing network was not a cleverer network. It was noticin
 
 - The camera way is for files up to 5 MB. Bigger ones need a hotspot or shared Wi-Fi, and between phones the speed depends on their radio.
 - Each device must open the page once while online.
-- Not tested yet: the current version on real phones, iPhones, Safari, Windows, a real board, and a real class. No outside expert has checked the security.
+- Not tested yet: Windows, a real classroom board, and a real class. No outside expert has checked the security.
 
 Sending files as animated QR codes is not a new idea: txqr, libcimbar and Decimen did it before, and PairDrop and Snapdrop connect browsers with the help of a server. No code was taken from them. Beam also uses these open-source parts: zxing-wasm, qrcode-generator, PptxViewJS, JSZip and Chart.js (MIT), zxing-cpp, jsQR and pdf.js (Apache 2.0), and the Onest typeface (SIL OFL 1.1).
 

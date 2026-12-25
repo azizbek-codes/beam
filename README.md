@@ -113,7 +113,7 @@ described in 2004, used buses and motorbikes to carry data to villages in India 
 | | Bluetooth | SHAREit | Beam |
 |---|---|---|---|
 | To install | nothing | an app on both devices | nothing, a web page |
-| iPhone to Android | no | yes, with the app | built for it, not yet tested on an iPhone |
+| iPhone to Android | no | yes, with the app | yes, in the browser. The author tried Beam on an iPhone and on Android phones |
 | Speed for big files | about 0.2 MB/s | that of Wi-Fi | that of Wi-Fi, a little less than an app |
 | Without any radio | no | no | yes, through the camera, small files |
 | One sender, a whole room | no | a few devices | yes, through the camera |
@@ -261,7 +261,8 @@ On real devices:
   when it was photographed, at 81%.
 - An earlier version took a 3.1 KB file from a MacBook in 4 s, and again with the internet off on both.
 - With one connection, 200 MB between two devices took about 10 minutes. That is why there are now eight.
-  The new version has not been timed on phones yet.
+- With the current version, a MacBook sent a 157 MB video to a phone in about 10 s, timed by hand.
+- The author also tried the current version on a Redmi, a Samsung and an iPhone, and it worked.
 
 Between browsers, on the same Linux computer, each browser in its own network with no internet:
 
@@ -276,8 +277,8 @@ Between browsers, on the same Linux computer, each browser in its own network wi
 Opening with the site gone was checked in all three engines, in Chromium and Firefox after closing
 and restarting the browser.
 
-**Not tested yet:** the eight connections, the Fastest setting, locked and carried files and anything above 200 MB
-on real phones, iPhone and iPad, Safari itself, Windows, a real cable, several real phones at once, a projector, a real interactive board, and collecting files from a real class. The speeds in the
+**Not tested yet:** the Fastest setting, locked and carried files and anything above 200 MB on real phones, iPad,
+Safari on a Mac, Windows, a real cable, several real phones at once, a projector, a real interactive board, and collecting files from a real class. The speeds in the
 tables are one computer's, not a phone's.
 
 ## Limits
