@@ -71,6 +71,7 @@ On real devices:
 
 - My MacBook sent a **157 MB video to my phone in about 10 seconds**, timed by hand.
 - I tried the current version on a MacBook, a Redmi, a Samsung and an iPhone, and it worked on all of them.
+- Other people have tried it on their own phones too.
 - An earlier version sent a file from a MacBook screen to an Android phone's camera with the internet off on both.
 
 More than 50 automated tests pass, including damaged data and hostile codes.

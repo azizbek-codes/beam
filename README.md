@@ -263,6 +263,7 @@ On real devices:
 - With one connection, 200 MB between two devices took about 10 minutes. That is why there are now eight.
 - With the current version, a MacBook sent a 157 MB video to a phone in about 10 s, timed by hand.
 - The author also tried the current version on a Redmi, a Samsung and an iPhone, and it worked.
+- Other people have tried it on their own phones too.
 
 Between browsers, on the same Linux computer, each browser in its own network with no internet:
 
