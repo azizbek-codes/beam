@@ -11,6 +11,12 @@ Send a link? No signal. Email it? No signal. A cable, for thirty phones?
 
 It is one file, and it only has to cross one room. Everyone in that room can already see one thing: **the screen**. So Beam sends the file through it.
 
+## Try it in ten seconds, on one device
+
+Open the [live demo](https://azizbek-codes.github.io/beam/) and press **See it work on this one device**. A worksheet crosses from a laptop to a phone on one page, through the real codes and the real reader. It takes about 8 seconds.
+
+Now press **Cover the camera** while it runs. Two seconds of codes are lost. The worksheet still arrives, identical to the original.
+
 ## Why it matters
 
 **About 2 billion people are still offline** ([ITU, 2026](https://www.itu.int/en/mediacentre/Pages/PR-2026-11-03-Facts-and-Figures.aspx)). Only **40% of the world's primary schools** are connected to the internet ([UNESCO, 2023](https://gem-report-2023.unesco.org/technology-in-education/)). Beam does not wait for the network to arrive. It works with what is already in the room.
