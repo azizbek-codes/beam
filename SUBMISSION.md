@@ -83,7 +83,14 @@ On real devices:
 - Other people have tried it on their own phones too.
 - An earlier version sent a file from a MacBook screen to an Android phone's camera with the internet off on both.
 
-More than 50 automated tests pass, including damaged data and hostile codes.
+And then we tried to break it:
+
+- **20,000 altered connection codes and 20,000 altered pictures:** none of them got through as real.
+- **40,000 nonsense messages and requests:** nothing was given out, nothing was damaged, Beam kept running.
+- **300 locked files with something changed inside:** every single one was refused.
+- **Five pairs sending at the same time:** nothing got mixed up.
+- **1,000 files in one go, and a folder of 302 files:** all there, with the right names and structure.
+- **A connection cut in the middle:** 100 MB was still there, and the transfer carried on from that point.
 
 ## What I learned
 
