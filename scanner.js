@@ -46,6 +46,16 @@ function zxing() {
 const work = document.createElement('canvas');
 const wctx = work.getContext('2d', { willReadFrequently: true });
 
+// For a picture that is on a canvas already.
+export async function pictureReader() {
+  const fast = await zxing();
+  return async image => {
+    if (!fast) { const hit = jsQR(image.data, image.width, image.height, { inversionAttempts: 'dontInvert' }); return hit && Uint8Array.from(hit.binaryData); }
+    const [hit] = await ZXingWASM.readBarcodes(image, { formats: ['QRCode'], maxNumberOfSymbols: 1, tryInvert: false, tryHarder: false, tryRotate: false, tryDownscale: false });
+    return hit && hit.isValid ? hit.bytes : null;
+  };
+}
+
 export class Scanner {
   // onCode(text, bytes) runs for every code read, repeats included.
   // `other` is the button that moves on to the next camera, shown when there is one.

@@ -1,10 +1,10 @@
 // Keeps the whole app on the device after the first visit.
 // Raise the number whenever a file changes.
-const CACHE = 'beam-14';
+const CACHE = 'beam-15';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'link.js', 'transfer.js', 'store.js', 'store-worker.js',
   'zip.js', 'seal.js', 'letters.js', 'scanner.js', 'screen.js', 'fountain.js',
-  'knock.js', 'board.js', 'present.js', 'pages.js', 'collect.js', 'lang.js', 'lang/uz.js', 'lang/ru.js', 'vendor/qrcode.js', 'vendor/jsQR.js', 'vendor/zxing-reader.js', 'vendor/zxing_reader.wasm',
-  'manifest.webmanifest', 'icons/icon.svg', 'icons/favicon-32.png', 'icons/icon-192.png', 'icons/icon-512.png',
+  'knock.js', 'board.js', 'present.js', 'pages.js', 'collect.js', 'try.js', 'lang.js', 'lang/uz.js', 'lang/ru.js', 'vendor/qrcode.js', 'vendor/jsQR.js', 'vendor/zxing-reader.js', 'vendor/zxing_reader.wasm',
+  'manifest.webmanifest', 'icons/icon.svg', 'icons/favicon-32.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/worksheet.png',
   'fonts/onest-latin-wght-normal.woff2', 'fonts/onest-latin-ext-wght-normal.woff2', 'fonts/onest-cyrillic-wght-normal.woff2'];
 
 // What opens PDF files and slides is as big as the rest together and hardly

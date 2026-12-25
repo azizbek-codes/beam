@@ -1,6 +1,6 @@
 {
   "name": "beam",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "description": "Send any file to a nearby device from the browser, with no internet, account or upload.",
   "private": true,
   "scripts": {

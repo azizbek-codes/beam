@@ -8,6 +8,8 @@ Beam is a web page. There is no app to download, no account, and nothing is uplo
 
 Live: https://azizbek-codes.github.io/beam/
 
+**Only one device at hand?** Press **See it work on this one device**. A worksheet crosses from a laptop to a phone on one page, through the real codes and the real reader. Cover the camera on the way: it still arrives.
+
 ## Three ways, all without internet
 
 | | Camera | Hotspot or Wi-Fi | Someone carries it |
@@ -325,6 +327,7 @@ test across devices on the live link. Hosting is any static host with https; rai
 | `collect.js` | many people hand files in |
 | `lang.js`, `lang/` | the three languages |
 | `scanner.js`, `zip.js` | camera, saving many files at once |
+| `try.js` | both parts on one device |
 
 ## Earlier work
 

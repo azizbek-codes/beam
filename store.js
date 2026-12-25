@@ -67,14 +67,16 @@ export async function newStore() {
   return store;
 }
 
+// Chrome names 10 GB when that much or more is free, so a site cannot tell devices apart by it. Then the real amount is unknown.
+const CHROME_SAYS = 10 * 2 ** 30;
 export async function freeSpace() {
   try {
-    const { quota, usage } = await navigator.storage.estimate();
-    return quota - usage;
+    const { quota, usage } = await navigator.storage.estimate(), free = quota - usage;
+    return Math.abs(free - CHROME_SAYS) < 67108864 ? Infinity : free;
   } catch { return Infinity; }
 }
 
-// The browser's own figure cannot be trusted: Chrome names about 10 GB whatever is really free. So the room is tried out.
+// The browser's own figure is not the whole truth, so the room is tried out.
 export async function hasRoom(bytes) {
   if (await freeSpace() < bytes) return false;
   if (!supported() || bytes < 1048576) return true;

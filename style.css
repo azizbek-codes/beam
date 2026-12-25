@@ -55,7 +55,7 @@ main { display: grid; }
 .hint { display: none; padding: 14px 20px 0; color: var(--soft); max-width: none; } @media (hover: hover) and (pointer: fine) and (min-width: 1000px) { .hint { display: block; } } .over .hint { color: var(--accent); }
 textarea { width: 100%; font: inherit; color: inherit; padding: 12px 14px; background: var(--bg); border: 2px solid var(--line); border-radius: 14px; resize: vertical; }
 .text { display: grid; gap: 10px; justify-items: start; } .text pre { width: 100%; max-height: 40vh; overflow: auto; margin: 0; padding: 14px 18px; border-radius: 16px; background: var(--fill); font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
-.class { display: flex; flex-wrap: wrap; gap: 0 32px; max-width: none; padding: 10px 20px 0; }
+.class { display: flex; flex-wrap: wrap; align-items: center; gap: 0 32px; max-width: none; padding: 10px 20px 0; }
 .strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; min-height: 68px; padding: 12px 20px max(12px, env(safe-area-inset-bottom)); }
 .strip p { color: var(--soft); }
 
@@ -97,6 +97,11 @@ input[type=text], input[type=search], .paste input { min-height: 50px; width: 10
 .speeds input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .speeds label:has(:checked) { background: var(--blue); color: #fff; }
 .speeds label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* both parts on one device */
+#v-try { max-width: 760px !important; gap: 14px !important; } #tryPair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px clamp(12px, 3vw, 32px); }
+#tryPair .qrbox { border: 1px solid var(--line); } #tryPair > div { width: min(100%, max(38vh, 200px)); } #tryPair .view > * { width: 100%; height: 100%; } #tryGot { object-fit: contain; background: #fff; }
+#tryBar .pct { font-size: 40px; } #tryBar .progress { gap: 8px; } #trySay { min-height: 1.5em; } #trySay.ok { color: var(--ok); font-weight: 600; } #trySay.bad { color: var(--bad); font-weight: 600; }
 
 /* a phone as the remote control of a board */
 .wait { font-size: 18px; } #showScan { justify-items: stretch; } #showScan .view { width: min(100%, 56vh); margin-inline: auto; } #showWhat { overflow-wrap: anywhere; } #showOther { justify-self: start; }

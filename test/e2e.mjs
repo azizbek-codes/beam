@@ -377,6 +377,18 @@ const scenarios = {
     for (const x of [b, c]) { await heading(x, '#incoming', 'Your file arrived', 90000); const s = await saved(x, x.locator('#incoming .files button').first()); assert(await sha(s.path) === await sha(f), 'content'); }
     on = false; await loop; clean(a, b, c); return 'screen only, two receivers filming one screen';
   },
+  async tryIt() {
+    // Both parts on one device, also with the site gone. Covering the camera costs codes, not the file.
+    const site = serve(), url = await listen(site), a = await device({ sw: 'allow', url, camera: false });
+    await a.waitForSelector('text=Ready to open offline'); site.closeAllConnections(); await new Promise(ok => site.close(ok)); await a.reload();
+    const pct = async () => parseInt(await a.textContent('#tryBar .pct')), arrived = () => a.waitForSelector('#trySay.ok:has-text("identical")', { timeout: 40000 });
+    const same = async () => assert(await a.$eval('#tryGot', i => i.naturalWidth + 'x' + i.naturalHeight) === '720x960' && await a.isHidden('#tryCam'), 'the picture is not there');      // the file itself is checked by its CRC in the page
+    await a.click('#tryIt'); await a.waitForFunction(() => parseInt(document.querySelector('#tryBar .pct').textContent) >= 15);
+    await a.click('#tryCover'); await sleep(300); const before = await pct(); await sleep(1300); assert(await pct() === before, 'it read through the cover'); await a.waitForSelector('#trySay:has-text("carries on")');
+    await arrived(); await same(); const said = await a.textContent('#trySay');
+    await a.click('#tryAgain'); await a.waitForFunction(() => parseInt(document.querySelector('#tryBar .pct').textContent) > 5); await a.click('#back'); await a.waitForSelector('#v-home:visible'); const left = await pct(); await sleep(700); assert(await pct() === left, 'it runs on in the background');
+    a.errors = a.errors.filter(e => !/ERR_CONNECTION_REFUSED/.test(e)); clean(a); return `covered at ${before}%, then: ${said} The site was off.`;
+  },
   async offline() {
     // The site goes away completely after the first visit.
     const site = serve(), url = await listen(site), f = make('offline.bin', 2e6), a = await device({ sw: 'allow', url }), b = await device({ sw: 'allow', url });

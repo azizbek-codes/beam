@@ -42,7 +42,7 @@
     <button class="door recv" id="recv"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M36 12 12 36M32 36H12V16"/></svg><span><b>Receive</b>Open the camera</span></button>
   </div>
   <p class="hint">Or drop files anywhere on this page.</p>
-  <p class="class"><button class="link" id="sendText">Send a text</button><button class="link" id="toBoard">Show on a board</button><button class="link" id="beBoard">Board mode</button></p>
+  <p class="class"><button class="btn small quiet" id="tryIt">See it work on this one device</button><button class="link" id="sendText">Send a text</button><button class="link" id="toBoard">Show on a board</button><button class="link" id="beBoard">Board mode</button></p>
   <div class="strip">
     <p id="offline" role="status">Saving Beam on this device…</p>
     <button class="btn small quiet" id="bagLink" hidden></button>
@@ -288,6 +288,20 @@
   </fieldset>
   <button class="btn big" id="boardGo">Start</button>
   <p class="soft">This screen and the phone must be on the same Wi-Fi, or this screen joins the phone’s hotspot. Internet is not needed. Bookmark this page to come straight here next time.</p>
+</section>
+
+<!-- both parts on one device -->
+<section id="v-try" hidden>
+  <h1 tabindex="-1">See it work on this one device</h1>
+  <p>Real codes, really read. Only the camera is skipped, because both are on this page.</p>
+  <div id="tryPair">
+    <h2>Laptop</h2><h2>Phone</h2>
+    <div class="qrbox"><canvas id="tryQr" role="img" aria-label="Moving code that carries the file"></canvas></div>
+    <div class="view"><canvas id="tryCam" width="640" height="640" role="img" aria-label="What the phone sees"></canvas><img id="tryGot" alt="The worksheet that arrived" hidden></div>
+  </div>
+  <div id="tryBar"></div>
+  <p id="trySay" role="status"></p>
+  <p class="row"><button class="btn" id="tryCover">Cover the camera</button><button class="btn quiet" id="tryAgain">Start again</button><span class="soft" id="tryFile"></span></p>
 </section>
 
 <!-- help -->

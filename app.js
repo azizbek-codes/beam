@@ -11,6 +11,7 @@ import { Board } from './board.js';
 import { Present } from './present.js';
 import { maybeShown } from './pages.js';
 import { Collect, HandIn } from './collect.js';
+import { TryIt } from './try.js';
 import { T, plural, lang, LANGS, setLang, translatePage, deviceName } from './lang.js';
 
 // Another site must not be able to put Beam in a frame and lead people's clicks.
@@ -132,8 +133,8 @@ const busy = () => present.busy || board.busy || collect.busy || handIn.busy || 
 
 let lock = null;
 async function stayAwake() {
-  const want = busy() || !!screen_.timer || !!recvScan.stream || !!replyScan.stream || !!showScan.stream || board.on || collect.on || handIn.busy;
-  document.body.classList.toggle('live', busy() || !!screen_.timer || !!optical);
+  const want = busy() || !!screen_.timer || !!recvScan.stream || !!replyScan.stream || !!showScan.stream || board.on || collect.on || handIn.busy || tryIt.on;
+  document.body.classList.toggle('live', busy() || !!screen_.timer || !!optical || tryIt.on);
   try {
     if (want && !lock && document.visibilityState === 'visible') {
       lock = await navigator.wakeLock.request('screen');
@@ -145,7 +146,7 @@ document.addEventListener('visibilitychange', stayAwake);
 addEventListener('beforeunload', e => { if (busy() || collect.unsaved) e.preventDefault(); });
 
 // ---- views
-const VIEWS = ['home', 'files', 'direct', 'screen', 'seal', 'bag', 'open', 'recv', 'show', 'board', 'collect', 'hand', 'text', 'help'];
+const VIEWS = ['home', 'files', 'direct', 'screen', 'seal', 'bag', 'open', 'recv', 'show', 'board', 'collect', 'hand', 'text', 'try', 'help'];
 const STEPS = ['direct', 'screen', 'seal', 'show', 'text'];           // reached from the list of files, and Back returns to it
 let view = 'home', level = (history.state && history.state.beam) || 0;
 const deeper = () => history.pushState({ beam: ++level }, '');
@@ -162,7 +163,7 @@ function show(name) {
 function stopAll() {
   round++;
   replyScan.stop(); recvScan.stop(); screen_.stop();
-  present.stop(); board.stop(); collect.stop(); handIn.stop();
+  present.stop(); board.stop(); collect.stop(); handIn.stop(); tryIt.stop();
   if (offer) { offer.pc.close(); offer = null; }
   for (const p of peers) { if (LIVE.includes(p.out.state)) p.out.stop(); closeSoon(p.pc); }
   peers = [];
@@ -1010,6 +1011,10 @@ if ('caches' in window && START_HASH !== '#shared') caches.delete('beam-shared')
 const kit = { $, el, base: BASE, device: DEVICE, Meter, Progress, throttled, fmtBytes, fillList, nameOf, sizeOf, programNote, saveBlob, allowed, typeFor, toast, note, dropCopy, onState: () => stayAwake() };
 const collect = new Collect({ ...kit, unlock: () => openCamera().then(s => s.getTracks().forEach(t => t.stop()), () => {}) });
 const handIn = new HandIn({ ...kit, show: () => show('hand'), unreachable: () => ERRORS.unreachable, scanAgain: () => { handIn.stop(); openRecv(); } });
+
+// ---- both parts on one device
+const tryIt = new TryIt({ ...kit, fmtTime });
+$('tryIt').onclick = () => { show('try'); tryIt.start(); };
 
 // ---- a phone and a board
 $('toBoard').onclick = () => present.choose();
