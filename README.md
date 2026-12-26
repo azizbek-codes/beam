@@ -264,7 +264,8 @@ On real devices:
 - An earlier version took a 3.1 KB file from a MacBook in 4 s, and again with the internet off on both.
 - With one connection, 200 MB between two devices took about 10 minutes. That is why there are now eight.
 - With the current version, a MacBook sent a 157 MB video to a phone in about 10 s, timed by hand.
-- The author also tried the current version on a Redmi, a Samsung and an iPhone, and it worked.
+- The team tried the current version on phones (iPhone 16 Pro, iPhone 11, Redmi Note 12, Samsung Galaxy S and A models, vivo)
+  and laptops (MacBook, Lenovo, Acer, HP, Huawei), and it worked on all of them.
 - Other people have tried it on their own phones too.
 
 On one MacBook (M1), between two separate Chrome windows on the live site: 1 GB took 22 s and 12 GB took 3 min 54 s (51 MB/s).

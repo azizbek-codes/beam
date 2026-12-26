@@ -48,7 +48,7 @@ And through all of it:
 - **Zero** servers in between, zero accounts, zero apps, zero mobile data.
 - English, Uzbek and Russian.
 
-## The part I am most proud of: 32 doors
+## The part we are most proud of: 32 doors
 
 A board usually has no camera. So how can a phone connect to it with one scan, when there is no server to introduce them?
 
@@ -85,8 +85,9 @@ Measured between browsers on one computer, with a simulated camera:
 
 On real devices:
 
-- My MacBook sent a **157 MB video to my phone in about 10 seconds**, timed by hand.
-- I tried the current version on a MacBook, a Redmi, a Samsung and an iPhone, and it worked on all of them.
+- A MacBook sent a **157 MB video to a phone in about 10 seconds**, timed by hand.
+- **Phones:** iPhone 16 Pro, iPhone 11, Redmi Note 12, Samsung Galaxy S and A models, vivo.
+- **Laptops:** MacBook, Lenovo, Acer, HP and Huawei. It worked on all of them.
 - Other people have tried it on their own phones too.
 - An earlier version sent a file from a MacBook screen to an Android phone's camera with the internet off on both.
 
@@ -99,7 +100,7 @@ And then we tried to break it:
 - **A folder of 302 files in one go:** all there, with the right names and structure.
 - **A connection cut in the middle:** 100 MB was still there, and the transfer carried on from that point.
 
-## What I learned
+## What we learned
 
 The best way around a missing network was not a cleverer network. It was noticing what people in the room already share: a screen, a camera, a hotspot, or someone who is going the same way.
 
@@ -109,6 +110,11 @@ The best way around a missing network was not a cleverer network. It was noticin
 - Open the page once while online. After that it needs no internet.
 
 Sending files as animated QR codes is not a new idea: txqr, libcimbar and Decimen did it before, and PairDrop and Snapdrop connect browsers with the help of a server. No code was taken from them. Beam also uses these open-source parts: zxing-wasm, qrcode-generator, PptxViewJS, JSZip and Chart.js (MIT), zxing-cpp, jsQR and pdf.js (Apache 2.0), and the Onest typeface (SIL OFL 1.1).
+
+## Team
+
+- **Azizbek Ahmadaliyev:** the idea, building Beam with Claude, the video and this page.
+- **Farrukh:** testing Beam on phones and laptops.
 
 ## What's next
 
