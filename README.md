@@ -44,7 +44,8 @@ A short text can be sent instead of a file: **Send a text**. The page is in Engl
 2. Sender: **Send**, choose the files, pick one of the three ways.
 3. Receiver: **Receive**, and point the camera at the code. For a locked file: **Receive**, **Type a code** and enter the key, or **Open a locked file** if you saved it elsewhere.
 
-A hotspot is a radio link that the phone makes itself. It needs no internet and uses no mobile data.
+**A hotspot is not internet.** It is a radio link that the phone makes itself, like an invisible cable to the device next to it.
+Beam uses only that link: it needs no internet and uses no mobile data.
 For speed, set it to 5 GHz in the phone's settings.
 
 ## How it works
@@ -264,9 +265,8 @@ On real devices:
 - An earlier version took a 3.1 KB file from a MacBook in 4 s, and again with the internet off on both.
 - With one connection, 200 MB between two devices took about 10 minutes. That is why there are now eight.
 - With the current version, a MacBook sent a 157 MB video to a phone in about 10 s, timed by hand.
-- The team tried the current version on phones (iPhone 16 Pro, iPhone 11, Redmi Note 12, Samsung Galaxy S and A models, vivo)
-  and laptops (MacBook, Lenovo, Acer, HP, Huawei), and it worked on all of them.
-- Other people have tried it on their own phones too.
+- The team tried the current version on many phones and laptops: iPhones, Android phones, MacBooks and laptops of other makes. It worked on all of them.
+- Other people have tried it on their own devices too.
 
 On one MacBook (M1), between two separate Chrome windows on the live site: 1 GB took 22 s and 12 GB took 3 min 54 s (51 MB/s).
 Beam compared the hashes and both copies were identical.

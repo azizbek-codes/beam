@@ -32,7 +32,9 @@ Beam moves files between devices with no internet, no account and nothing to ins
 
 **1. Through the screen.** The laptop turns a file into moving codes. Phones film the screen and rebuild the file. No Wi-Fi, no Bluetooth, no network at all. One screen can serve a whole room, because the screen does not know or care how many phones are watching. Cover the camera, look away, arrive late: it still finishes.
 
-**2. Straight across, for big files.** One phone turns on its hotspot, two codes are scanned, and the devices are connected directly. Beam sets no size limit. If the connection drops, it continues from where it stopped.
+**2. Straight across, for big files.** One phone turns on its hotspot, the other device joins it, two codes are scanned, and the file goes directly from one to the other. Beam sets no size limit. If the connection drops, it continues from where it stopped.
+
+> **"But a hotspot needs internet, right?" No.** People often mix up two different things. One is the *radio link* between two devices that are next to each other. The other is the *internet* that may or may not come through it. Beam uses only the first. Think of the hotspot as **an invisible cable**: the phone makes its own small network, the other device joins it, and the file goes through. No 5G, no mobile data, not one megabyte spent. A Wi-Fi router with no internet behind it works just as well.
 
 **3. By hand, for someone far away.** Lock a file and give it to anyone going that way. They can carry it, but they cannot open it. The key fits in one SMS.
 
@@ -86,9 +88,8 @@ Measured between browsers on one computer, with a simulated camera:
 On real devices:
 
 - A MacBook sent a **157 MB video to a phone in about 10 seconds**, timed by hand.
-- **Phones:** iPhone 16 Pro, iPhone 11, Redmi Note 12, Samsung Galaxy S and A models, vivo.
-- **Laptops:** MacBook, Lenovo, Acer, HP and Huawei. It worked on all of them.
-- Other people have tried it on their own phones too.
+- **It was tried on many phones and laptops**: iPhones, Android phones, MacBooks and laptops of other makes. It worked on all of them.
+- Other people have tried it on their own devices too.
 - An earlier version sent a file from a MacBook screen to an Android phone's camera with the internet off on both.
 
 And then we tried to break it:
@@ -106,7 +107,7 @@ The best way around a missing network was not a cleverer network. It was noticin
 
 ## Good to know
 
-- The camera way is for files up to 5 MB. For bigger ones, use a hotspot or shared Wi-Fi. The speed there depends on the radio of the phones.
+- The camera way is for files up to 5 MB. For bigger ones, use a hotspot or shared Wi-Fi, which need no internet either. The speed there depends on the radio of the phones.
 - Open the page once while online. After that it needs no internet.
 
 Sending files as animated QR codes is not a new idea: txqr, libcimbar and Decimen did it before, and PairDrop and Snapdrop connect browsers with the help of a server. No code was taken from them. Beam also uses these open-source parts: zxing-wasm, qrcode-generator, PptxViewJS, JSZip and Chart.js (MIT), zxing-cpp, jsQR and pdf.js (Apache 2.0), and the Onest typeface (SIL OFL 1.1).

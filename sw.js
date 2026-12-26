@@ -1,6 +1,6 @@
 // Keeps the whole app on the device after the first visit.
 // Raise the number whenever a file changes.
-const CACHE = 'beam-15';
+const CACHE = 'beam-16';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'link.js', 'transfer.js', 'store.js', 'store-worker.js',
   'zip.js', 'seal.js', 'letters.js', 'scanner.js', 'screen.js', 'fountain.js',
   'knock.js', 'board.js', 'present.js', 'pages.js', 'collect.js', 'try.js', 'lang.js', 'lang/uz.js', 'lang/ru.js', 'vendor/qrcode.js', 'vendor/jsQR.js', 'vendor/zxing-reader.js', 'vendor/zxing_reader.wasm',
